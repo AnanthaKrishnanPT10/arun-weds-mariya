@@ -32,14 +32,11 @@ export default function Welcome() {
             Our families invite you <span aria-hidden="true" className="cue inline-block">↓</span>
           </a>
         </p>
-        <Reveal className="mt-24">
-          <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
-            <div className="relative mx-auto w-[82%] max-w-sm">
-              <div className="absolute -inset-4 rounded-t-full border border-gold/50" />
-              <img src={asset('together.webp')} alt="Arun and Mariya smiling at each other in the sunlight" loading="lazy"
-                className="relative aspect-[3/4] w-full rounded-t-full object-cover object-[50%_35%] shadow-2xl shadow-sage-dark/20" />
-            </div>
-            <blockquote className="text-center font-display text-2xl italic leading-relaxed text-sage-dark sm:text-3xl md:text-left">
+        <Reveal className="relative left-1/2 mt-24 w-screen -translate-x-1/2">
+          <div className="grid items-center md:grid-cols-[1.15fr_1fr]">
+            <img src={asset('promise.webp')} alt="Arun and Mariya holding each other in the sunlit leaves" loading="lazy"
+              className="promise-fade h-[62svh] min-h-[420px] w-full object-cover object-[50%_38%] md:h-[78vh] md:max-h-[760px]" />
+            <blockquote className="relative -mt-24 px-6 text-center font-display text-2xl italic leading-relaxed text-sage-dark sm:text-3xl md:-ml-24 md:mt-0 md:max-w-xl md:pr-12 md:text-left">
               <p className="mb-4 font-script text-5xl not-italic text-sage">Our promise</p>
               “{w.verse.text}”
               <footer className="mt-5 text-xs not-italic uppercase tracking-[.3em] text-gold-dark">{w.verse.ref}</footer>

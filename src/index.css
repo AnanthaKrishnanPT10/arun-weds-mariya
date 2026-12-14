@@ -19,6 +19,7 @@
 }
 
 html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
 body { @apply bg-ivory font-sans font-light text-ink antialiased; }
 section { scroll-margin-top: 3.5rem; }
 
@@ -73,4 +74,18 @@ section { scroll-margin-top: 3.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .env-flap, .unfold, .seal-pulse { animation: none; transition: none; }
   .petal { display: none; }
+}
+
+/* Photo that melts into the page: bottom fade on phones, right + top/bottom fade on wider screens */
+.promise-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 60%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 60%, transparent 96%);
+}
+@media (min-width: 768px) {
+  .promise-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 98%), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, #000 55%, transparent 98%), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    mask-composite: intersect;
+  }
 }
