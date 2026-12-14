@@ -5,7 +5,7 @@ import { asset } from '../config'
 import Heading from './Heading'
 
 
-const BACKGROUND = 'wishes-bg.webp'
+const BACKGROUND = 'wishes.webp'
 
 type Wish = { id: string; name: string; message: string; createdAt: Date | null }
 
@@ -86,7 +86,7 @@ export default function Wishes() {
     <section id="wishes" className="relative px-5 py-24 [clip-path:inset(0)]">
       {/* photo + dark tint stay put behind the scrolling content, clipped to this section */}
       <div className="fixed inset-0 bg-sage-dark bg-cover bg-center" style={{ backgroundImage: `url(${asset(BACKGROUND)})` }} />
-      <div className="fixed inset-0 bg-black/55" />
+      <div className="fixed inset-0 bg-gradient-to-b from-[#1f2412]/70 via-[#1f2412]/55 to-[#1f2412]/75" />
 
       <div className="relative mx-auto max-w-2xl">
         <Heading light kicker="Blessings" title="Guest Wishes" sub="Leave a few words for Arun & Mariya. Your wish appears here for everyone to see." />

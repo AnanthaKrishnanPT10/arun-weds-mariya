@@ -1,19 +1,76 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #fcfbf7;
-  --color-sage: #71816f;
-  --color-sage-dark: #4d5b4e;
-  --color-sage-pale: #e8eee6;
-  --color-gold: #c9aa70;
-  --color-gold-dark: #8a7050;
-  --color-ink: #566057;
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Montserrat", system-ui, sans-serif;
-  --font-script: "Sacramento", cursive;
+  /* Olive green theme (names kept so every component picks it up) */
+  --color-ivory: #faf8f0;
+  --color-paper: #efeddf;
+  --color-cream: #faf8f0;
+  --color-sage: #6f7a45;        /* olive */
+  --color-sage-dark: #3b4224;   /* deep olive */
+  --color-sage-pale: #e5e7d2;   /* pale olive */
+  --color-gold: #b8975a;        /* antique gold */
+  --color-gold-dark: #85693a;
+  --color-ink: #545a3f;
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-sans: "Lato", system-ui, sans-serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-caps: "Cinzel", Georgia, serif;
+  --font-num: "Playfair Display", Georgia, serif;
 }
 
 html { scroll-behavior: smooth; }
-body { @apply bg-white font-sans font-light text-ink antialiased; }
+body { @apply bg-ivory font-sans font-light text-ink antialiased; }
 section { scroll-margin-top: 3.5rem; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* letter-by-letter reveal for the names */
+@keyframes letter-in { from { opacity: 0; transform: translateY(18px); filter: blur(6px) } to { opacity: 1; transform: none; filter: blur(0) } }
+.letter { display: inline-block; animation: letter-in .9s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+.fade-up { animation: fade-up 1s cubic-bezier(.22,1,.36,1) both; }
+
+/* slow drift on the hero photo */
+@keyframes drift { from { transform: scale(1.12) } to { transform: scale(1) } }
+.drift { animation: drift 14s ease-out both; }
+
+/* hearts that float up the hero */
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0); opacity: 0 }
+  15% { opacity: .75 } 80% { opacity: .75 }
+  100% { transform: translateY(-85vh) rotate(18deg); opacity: 0 }
+}
+.float-heart { animation: float-up linear infinite both; }
+
+@keyframes cue { 0%,100% { transform: translateY(0); opacity: .5 } 50% { transform: translateY(8px); opacity: 1 } }
+.cue { animation: cue 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .letter, .fade-up, .drift, .cue { animation: none; }
+  .float-heart { display: none; }
+}
+
+/* envelope: flap folds back, then the letter unfolds */
+.env-flap { transform-origin: top; transition: transform .7s cubic-bezier(.6,0,.3,1); backface-visibility: hidden; }
+.env-open .env-flap { transform: rotateX(180deg); }
+.env-open .env-seal { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+@keyframes unfold { from { opacity: 0; transform: translateY(40px) scaleY(.85) } to { opacity: 1; transform: none } }
+.unfold { animation: unfold 1s cubic-bezier(.22,1,.36,1) both; transform-origin: top; }
+@keyframes seal-pulse { 0%,100% { box-shadow: 0 0 0 0 rgb(184 151 90 / .55) } 50% { box-shadow: 0 0 0 14px rgb(184 151 90 / 0) } }
+.seal-pulse { animation: seal-pulse 2.2s ease-out infinite; }
+
+/* petals bursting out when the invitation opens */
+@keyframes burst {
+  0% { transform: translate(0, 0) rotate(0) scale(.4); opacity: 0 }
+  12% { opacity: 1 }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 0 }
+}
+.petal { position: absolute; left: 50%; top: 30%; width: 14px; height: 10px; border-radius: 80% 0 80% 0; animation: burst 2.6s cubic-bezier(.15,.6,.35,1) both; }
+
+/* thin gold reading-progress line under the menu */
+.progress { transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-flap, .unfold, .seal-pulse { animation: none; transition: none; }
+  .petal { display: none; }
+}

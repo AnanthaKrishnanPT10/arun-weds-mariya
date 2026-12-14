@@ -9,11 +9,13 @@ export type LiveStream = { title: string; time: string; url: string } // url: an
 export type Photo = { file: string; caption?: string } // caption shows on hover (optional)
 
 export const wedding = {
-  groom: { name: 'Arun J Thomas', photo: 'groom.webp', child: 'S/o', parents: ['Mrs. Siji Jiji', 'Mr. Jiji Thomas (Rtd. KSEB)'], home: 'Maliyelil (H), Malipara, Kothamangalam' },
-  bride: { name: 'Mariya John', photo: 'bride.webp', child: 'D/o', parents: ['Mrs. Jomy John', 'Mr. K. A John (Rtd. KSEB)'], home: 'Maradiyil (H), Pindimana, Kothamangalam' },
+  groom: { name: 'Arun J Thomas', photo: 'groom-new.webp', child: 'S/o', parents: ['Mrs. Siji Jiji', 'Mr. Jiji Thomas (Rtd. KSEB)'], home: 'Maliyelil (H), Malipara, Kothamangalam' },
+  bride: { name: 'Mariya John', photo: 'bride-new.webp', child: 'D/o', parents: ['Mrs. Jomy John', 'Mr. K. A John (Rtd. KSEB)'], home: 'Maradiyil (H), Pindimana, Kothamangalam' },
   dateISO: '2026-12-28T10:00:00+05:30',
   dateLabel: 'Monday, 28 December 2026',
   place: 'Kothamangalam, Kerala',
+  // Printed card wording (shown in the opening-envelope invitation)
+  inviteVerse: { text: 'And we know that in all things God works for the good of those who love Him.', ref: 'Romans 8:28' },
   verse: { text: 'And now these three remain: faith, hope and love. But the greatest of these is love.', ref: '1 Corinthians 13:13' },
   wishesFrom: 'Eldho John & Anna Jiji',
   whatsapp: '', // (country code + number, no + or spaces). Empty = "Are you attending?" section hidden.
@@ -28,7 +30,6 @@ export const wedding = {
   // YouTube links here.
   live: [
     { title: 'Wedding Ceremony', time: '10:00 AM, 28 December 2026', url: '' },
-    { title: 'Wedding Reception', time: '6:00 PM, 28 December 2026', url: '' },
   ] as LiveStream[],
 
   gallery: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ file: `gallery-${n}.webp` })) as Photo[],
